@@ -23,6 +23,14 @@
 
 [Квиз об истории и учёных ИТМО](pages/itmo-quiz.html) содержит 5 вопросов, автоматическую проверку ответов, подсчёт баллов и исторические пояснения.
 
+### Русская эмиграция первой волны
+
+[Презентация](pages/russian-emigration.html) посвящена И. А. Бунину, И. И. Сикорскому, А. П. Павловой и А. В. Билимовичу. Страница показывает материал в встроенном PDF-просмотре и позволяет скачать исходный файл.
+
+### Интерактивная карта
+
+[Карта Google My Maps](pages/google-map.html) размещает исторические точки и связанные с ними материалы на интерактивной карте.
+
 ## Структура файлов
 
 ```text
@@ -32,23 +40,37 @@
 ├── pages/
 │   ├── alexander-nevsky.html
 │   ├── decembrist-movement.html
+│   ├── google-map.html
 │   ├── itmo-quiz.html
-│   └── romanov-dynasty.html
+│   ├── romanov-dynasty.html
+│   └── russian-emigration.html
 └── assets/
-    └── images/
-        ├── backgrounds/
-        │   ├── alexander-nevsky-bg.jpg
-        │   ├── decembrist-movement-bg.jpg
-        │   ├── itmo-quiz-bg.png
-        │   └── romanov-dynasty-bg.webp
-        ├── alexander-nevsky/
-        ├── quizzes/
-        └── romanov-dynasty/
+    ├── images/
+    │   ├── backgrounds/
+    │   │   ├── alexander-nevsky-bg.jpg
+    │   │   ├── decembrist-movement-bg.jpg
+    │   │   ├── itmo-quiz-bg.png
+    │   │   ├── map-bg.jpg
+    │   │   ├── romanov-dynasty-bg.webp
+    │   │   └── russian-emigration-bg.jpg
+    │   ├── alexander-nevsky/
+    │   ├── quizzes/
+    │   └── romanov-dynasty/
+    └── presentations/
+        └── russian-emigration.pdf
 ```
 
 ## Запуск
 
 Проект не требует сборки и установки зависимостей. Откройте [index.html](index.html) в браузере или запустите любой локальный статический сервер из корневой папки проекта.
+
+Например, через встроенный сервер Python:
+
+```bash
+python3 -m http.server 8000
+```
+
+После запуска откройте `http://localhost:8000/`. Для работы встроенной карты Google требуется интернет-соединение.
 
 ## Технологии
 
