@@ -902,6 +902,17 @@ function makeDraggable(el, nodeObj) {
     el.style.zIndex = 30;
   });
 
+  el.addEventListener('touchstart', e => {
+    if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    e.stopPropagation();
+    dragging = true;
+    startX = touch.clientX;
+    startY = touch.clientY;
+    el.style.zIndex = 30;
+  }, { passive: true });
+
   window.addEventListener('mousemove', e => {
     if (!dragging) return;
     const dx = (e.clientX - startX) / scale;
@@ -915,7 +926,29 @@ function makeDraggable(el, nodeObj) {
     drawConnections();
   });
 
+  window.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    const dx = (touch.clientX - startX) / scale;
+    const dy = (touch.clientY - startY) / scale;
+    startX = touch.clientX;
+    startY = touch.clientY;
+    nodeObj.x += dx;
+    nodeObj.y += dy;
+    el.style.left = nodeObj.x + 'px';
+    el.style.top = nodeObj.y + 'px';
+    drawConnections();
+  }, { passive: true });
+
   window.addEventListener('mouseup', () => {
+    if (dragging) {
+      dragging = false;
+      el.style.zIndex = 10;
+    }
+  });
+
+  window.addEventListener('touchend', () => {
     if (dragging) {
       dragging = false;
       el.style.zIndex = 10;
