@@ -104,6 +104,12 @@
     border-color: #475569;
   }
   .action-btn.reset:hover { color: #fff; border-color: #94a3b8; }
+  .action-btn:focus-visible,
+  .back-link:focus-visible,
+  .option-btn:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 3px;
+  }
 
   .question-card {
     background: var(--card-bg);
@@ -347,8 +353,6 @@
 
     function showAllAnswers() {
       const cards = document.querySelectorAll('.question-card');
-      score = 5;
-      document.getElementById('scoreCounter').textContent = score;
 
       cards.forEach(card => {
         card.classList.add('answered');
