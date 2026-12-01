@@ -104,6 +104,25 @@
     .battle-title { font-family: 'Georgia', serif; font-size: 18px; font-weight: bold; margin-bottom: 6px; color: #1a1614; }
     .battle-date { display: inline-block; font-size: 13px; font-weight: bold; color: #b72b33; margin-bottom: 12px; border-bottom: 1px solid #b72b33; padding-bottom: 2px;}
     .battle-item:last-child .battle-date { color: #c48b1f; border-bottom-color: #c48b1f; }
+
+    @media (max-width: 1120px) {
+        body { padding: 20px 12px 30px; overflow-x: hidden; }
+        .top-nav, .container { width: 100%; }
+        .container { padding: 32px 24px; }
+        .timeline-container { overflow-x: auto; }
+    }
+
+    @media (max-width: 720px) {
+        .container { padding: 24px 16px; }
+        .header-section { align-items: flex-start; gap: 20px; }
+        .title-block { padding-right: 0; }
+        h1 { font-size: 32px; }
+        .subtitle { font-size: 17px; }
+        .portrait { width: 110px; height: 110px; }
+        .policy-grid, .legend, .battles-grid { flex-direction: column; }
+        .legend { gap: 12px; align-items: flex-start; }
+        .battles-grid { display: grid; gap: 20px; }
+    }
 </style>
 </head>
 <body>
